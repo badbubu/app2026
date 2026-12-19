@@ -329,7 +329,7 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;
 $('#q').addEventListener('input',renderList);
 
 const VIEWS=['programme','abstracts','speakers','workshop','info','vote'];
-const VOTE_URL='PASTE_WEB_APP_URL_HERE';
+const VOTE_URL='https://script.google.com/macros/s/AKfycbweflVwLUjwMePCjUkagL_Xg5nHyZY1k5qIauAH4iqRDpQcF-iKRmyTfFGhlLJ7a3RZ7A/exec';
 const HOSTED_APP='https://badbubu.github.io/app2026/';
 const ONLINE=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
 let voted=null;try{voted=JSON.parse(localStorage.getItem('am26-voted')||'null')}catch(e){}
