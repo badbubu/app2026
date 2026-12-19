@@ -88,6 +88,7 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 6px;font-weight:800}
 .vote .sess{font-weight:800;font-size:14px;color:var(--redt);margin:16px 0 8px}
 .vote button[type=submit]{min-height:48px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:0 24px;cursor:pointer;width:100%;margin-top:10px}
 .vote button[disabled]{opacity:.6}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .msg{border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:500}
 .msg.ok{background:#e5f4ea;color:#14532d}.msg.err{background:var(--pink);color:var(--redt)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--dark);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -124,15 +125,15 @@ footer{color:var(--mute);font-size:14px;margin:30px 0 10px}
 <main>
 <section id="v-programme">
 <div id="now"></div>
-<a class="vb" href="#vote"><span><b>Vote for the best oral presentation</b><span>One vote per registered participant</span></span><i>Vote</i></a>
+<a class="vb" href="#vote"><span><b>Vote for the best talk and poster</b><span>One vote each per registered participant</span></span><i>Vote</i></a>
 <h2>Programme</h2>
 <p class="sub">Tuesday 22 December. Tap a talk to read its abstract, or the star to add it to your list.</p>
 <div id="prog"></div>
 </section>
 
 <section id="v-vote" hidden>
-<h2>Best oral presentation</h2>
-<p class="sub">Choose the talk you liked most. Use the email you registered with. Each participant can vote once, and the vote cannot be changed.</p>
+<h2>Vote for the best talk and poster</h2>
+<p class="sub">Use the email you registered with. Each participant has two votes: one for the best oral presentation and one for the best poster. Votes cannot be changed.</p>
 <div id="vbox" class="vote"></div>
 </section>
 
@@ -332,33 +333,44 @@ const VIEWS=['programme','abstracts','speakers','workshop','info','vote'];
 const VOTE_URL='https://script.google.com/macros/s/AKfycbweflVwLUjwMePCjUkagL_Xg5nHyZY1k5qIauAH4iqRDpQcF-iKRmyTfFGhlLJ7a3RZ7A/exec';
 const HOSTED_APP='https://badbubu.github.io/app2026/';
 const ONLINE=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
-let voted=null;try{voted=JSON.parse(localStorage.getItem('am26-voted')||'null')}catch(e){}
-const VMSG={closed:'Voting is closed.',bad_email:'Please enter a valid email address.',bad_talk:'Please choose a talk.',not_registered:'This email is not in the registration list. Use the email you registered with, or ask the organisers at the registration desk.',already_voted:'This email has already voted. Each participant can vote only once.',bad_request:'Something went wrong. Please try again.'};
+let voted={};try{voted.oral=JSON.parse(localStorage.getItem('am26-voted')||'null');voted.poster=JSON.parse(localStorage.getItem('am26-voted-poster')||'null')}catch(e){}
+let vcat='oral';
+const VKEY={oral:'am26-voted',poster:'am26-voted-poster'};
+const VLBL={oral:'Best oral presentation',poster:'Best poster'};
+const VMSG={closed:'Voting is closed.',bad_email:'Please enter a valid email address.',bad_talk:'Please choose one option.',not_registered:'This email is not in the registration list. Use the email you registered with, or ask the organisers at the registration desk.',already_voted:'This email has already voted in this category. Each participant can vote only once for the best talk and once for the best poster.',bad_request:'Something went wrong. Please try again.'};
 function renderVote(){
  const box=$('#vbox');
- if(voted){const a=byId[voted.talk];box.innerHTML=`<div class="msg ok">Thank you! Your vote for <b>${esc(voted.talk)}${a?' · '+esc(a.presenter):''}</b> was recorded.</div>`;return}
+ const seg=`<div class="seg" role="tablist">${['oral','poster'].map(c=>`<button type="button" class="chip" data-vcat="${c}" aria-pressed="${c===vcat}">${VLBL[c]}${voted[c]?' ✓':''}</button>`).join('')}</div>`;
  if(!ONLINE){box.innerHTML=`<div class="msg err">Voting is done in the meeting app at <a href="${HOSTED_APP}#vote" target="_blank" rel="noopener">badbubu.github.io/app2026</a>.</div>`;return}
  if(VOTE_URL.startsWith('PASTE')){box.innerHTML='<div class="msg err">Voting is not open yet.</div>';return}
- const T=A.filter(a=>a.session);
- box.innerHTML=`<form id="vform" novalidate><label for="vemail"><b>Your registration email</b></label><input id="vemail" type="email" autocomplete="email" inputmode="email" required placeholder="name@example.com">
- ${['S1','S2','S3','S4'].map(s=>`<div class="sess">Session ${s.slice(1)}: ${SESS[s]}</div>`+T.filter(a=>a.session===s).map(a=>`<label class="opt"><input type="radio" name="talk" value="${a.id}" id="v-${a.id}"><span class="oid">${a.id}</span><span><b>${esc(a.presenter)}</b><span class="ti">${esc(a.title)}</span></span></label>`).join('')).join('')}
- <div id="vmsg" aria-live="polite"></div><button type="submit" id="vsend">Submit my vote</button></form>`;
+ const v=voted[vcat];
+ if(v){const a=byId[v.talk];box.innerHTML=seg+`<div class="msg ok">Thank you! Your vote for <b>${esc(v.talk)}${a?' · '+esc(a.presenter):''}</b> as ${VLBL[vcat].toLowerCase()} was recorded.</div>${!voted[vcat==='oral'?'poster':'oral']?`<p>Don't forget to vote for the ${vcat==='oral'?'best poster':'best oral presentation'} too.</p>`:''}`;return}
+ const opt=a=>`<label class="opt"><input type="radio" name="talk" value="${a.id}" id="v-${a.id}"><span class="oid">${a.id}</span><span><b>${esc(a.presenter)}</b><span class="ti">${esc(a.title)}</span></span></label>`;
+ const list=vcat==='oral'
+  ?['S1','S2','S3','S4'].map(s=>`<div class="sess">Session ${s.slice(1)}: ${SESS[s]}</div>`+A.filter(a=>a.session===s).map(opt).join('')).join('')
+  :`<div class="sess">Posters P1–P23</div>`+A.filter(a=>!a.session).map(opt).join('');
+ let mail='';try{mail=localStorage.getItem('am26-email')||''}catch(e){}
+ box.innerHTML=seg+`<form id="vform" novalidate><label for="vemail"><b>Your registration email</b></label><input id="vemail" type="email" autocomplete="email" inputmode="email" required placeholder="name@example.com" value="${esc(mail)}">
+ ${list}<div id="vmsg" aria-live="polite"></div><button type="submit" id="vsend">Submit my vote for ${VLBL[vcat].toLowerCase()}</button></form>`;
+ const cat=vcat;
  $('#vform').addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('#vemail').value.trim(), t=document.querySelector('input[name=talk]:checked');
   const show=(m)=>$('#vmsg').innerHTML=`<div class="msg err">${m}</div>`;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return show(VMSG.bad_email);
   if(!t)return show(VMSG.bad_talk);
-  const b=$('#vsend');b.disabled=true;b.textContent='Sending…';
+  const b=$('#vsend'),lbl=b.textContent;b.disabled=true;b.textContent='Sending…';
   try{
-   const r=await fetch(VOTE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email,talk:t.value})});
+   const r=await fetch(VOTE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email,talk:t.value,category:cat})});
    const d=await r.json();
-   if(d.ok){voted={talk:d.talk||t.value};try{localStorage.setItem('am26-voted',JSON.stringify(voted))}catch(e){}renderVote();return}
+   if(d.ok){voted[cat]={talk:d.talk||t.value};try{localStorage.setItem(VKEY[cat],JSON.stringify(voted[cat]));localStorage.setItem('am26-email',email)}catch(e){}renderVote();scrollTo(0,0);return}
    show(VMSG[d.code]||VMSG.bad_request);
   }catch(err){show('Could not reach the voting server. Check your connection and try again.')}
-  b.disabled=false;b.textContent='Submit my vote';
+  b.disabled=false;b.textContent=lbl;
  });
 }
+document.addEventListener('click',e=>{const c=e.target.closest('[data-vcat]');if(c){vcat=c.dataset.vcat;renderVote()}});
+
 let view='programme';
 function route(){
  const h=location.hash.slice(1);
