@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-BioInfo-PT Annual Meeting 2026</title>
+<meta name="claude:search" content="Mobile event app for a one-day scientific meeting on structural bioinformatics. Attendees browse the programme with talk times, read the book of abstracts with search and oral or poster filters, see keynote speakers and find venue details plus the companion workshop day. Red and charcoal design with a bottom tab bar, like a conference companion app.">
+<meta name="theme-color" content="#eb0029">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="3DBioInfo 26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141213);--soft:light-dark(#f6f3f3,#201d1e);--line:light-dark(#e6e1e2,#332e30);--ink:light-dark(#191919,#f1eeee);--mute:light-dark(#5c5a5b,#a9a3a5);--red:#eb0029;--redt:light-dark(#c80023,#ff5a70);--pink:light-dark(#fff1f3,#2d1519);--dark:#191919}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,Helvetica,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--redt)}
+button{font:inherit;color:inherit}
+header{background:var(--dark);color:#fff}
+.hero{max-width:900px;margin:0 auto;padding:18px 16px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.hero img{width:100%;max-width:520px;border-radius:10px;display:block;background:#fff}
+.hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.08;font-weight:800}
+.hero p{margin:4px 0 0;color:#d9d4d5}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.meta span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:14px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
+main{max-width:900px;margin:0 auto;padding:0 16px}
+section[hidden]{display:none}
+h2{font-size:28px;line-height:1.1;margin:26px 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.now{background:var(--red);color:#fff;border-radius:10px;padding:12px 14px;margin:16px 0 0;font-weight:500}
+.now b{display:block;font-size:13px;opacity:.85;font-weight:700}
+.block{margin:20px 0 6px;font-weight:800;font-size:15px;color:var(--redt);border-bottom:2px solid var(--red);padding-bottom:4px}
+.it{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it time{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+.it time small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.it .who{color:var(--mute);font-size:15px}.kl{color:inherit}
+.it.brk{color:var(--mute)}
+.it.key{background:var(--pink);margin:0 -16px;padding:12px 16px;border-left:4px solid var(--red)}
+.it.live{outline:2px solid var(--red);outline-offset:-2px;border-radius:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--dark);color:#fff;margin-right:6px;vertical-align:1px}
+.tag.k{background:var(--red)}.tag.p{background:#6b6b6b}
+.talks{margin:8px 0 0;display:grid;gap:6px}
+.talk{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;align-items:start;text-align:left;background:var(--soft);border:0;border-radius:8px;padding:9px 10px;cursor:pointer;width:100%}
+.talk:hover{outline:1px solid var(--line)}
+.talk .t{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;padding-top:2px}
+.talk .n{font-weight:700;font-size:15px}
+.talk .ti{font-size:14px;color:var(--mute);line-height:1.35;display:block}
+.star{border:0;background:none;cursor:pointer;width:40px;height:40px;margin:-8px -6px 0 0;font-size:22px;line-height:1;color:var(--mute)}
+.star[aria-pressed=true]{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.tools input{flex:1 1 220px;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#f1eeee;color:#191919}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:#f1eeee;color:#191919}}
+.ab{display:grid;grid-template-columns:48px minmax(0,1fr) 40px;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;background:none;border-left:0;border-right:0;border-top:0;width:100%}
+.ab .id{font-weight:800;color:var(--redt);font-variant-numeric:tabular-nums}
+.ab .ti{font-weight:700;line-height:1.3;display:block}
+.ab .pr{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+.count{color:var(--mute);font-size:14px;margin:4px 0 0}
+.wsh{background:var(--dark);color:#fff;margin:0 -16px;padding:22px 16px 20px}.wsh h2{margin:4px 0 8px;font-size:clamp(24px,5.5vw,34px)}.wsh p{margin:0;color:#d9d4d5}.kick{color:#ff5a70!important;font-weight:700;font-size:14px}
+.spk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.spk img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
+.spk h3{margin:0;font-size:20px}
+.spk .org{color:var(--redt);font-weight:700;margin:0}
+.spk .tt{font-style:italic;margin:6px 0}
+.spk p{margin:6px 0 0}
+.card{background:var(--soft);border-radius:12px;padding:16px 18px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:19px}
+.card p{margin:4px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:0 18px;border-radius:8px;margin:8px 8px 0 0}
+.btn.o{background:none;color:var(--ink);border:2px solid var(--ink)}
+.vb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);color:#fff;border-radius:12px;padding:14px 16px;margin:16px 0 0;text-decoration:none;border-left:6px solid var(--red)}
+.vb b{display:block;font-size:18px}.vb span{color:#d9d4d5;font-size:14px}.vb i{font-style:normal;background:var(--red);border-radius:8px;padding:10px 14px;font-weight:700;white-space:nowrap}
+.vote label.opt{display:grid;grid-template-columns:28px 44px minmax(0,1fr);gap:8px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer}
+.vote label.opt:has(input:checked){border:2px solid var(--red);background:var(--pink);padding:11px}
+.vote input[type=radio]{width:22px;height:22px;margin:2px 0 0;accent-color:#eb0029}
+.vote .oid{font-weight:800;color:var(--redt)}
+.vote .ti{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.vote input[type=email]{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.vote .sess{font-weight:800;font-size:14px;color:var(--redt);margin:16px 0 8px}
+.vote button[type=submit]{min-height:48px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:0 24px;cursor:pointer;width:100%;margin-top:10px}
+.vote button[disabled]{opacity:.6}
+.msg{border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:500}
+.msg.ok{background:#e5f4ea;color:#14532d}.msg.err{background:var(--pink);color:var(--redt)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--dark);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs a{color:#cfc9ca;text-decoration:none;text-align:center;font-size:13px;letter-spacing:-.2px;font-weight:700;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+nav.tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
+dialog{border:0;padding:0;width:min(760px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 auto;background:var(--bg);color:var(--ink)}
+@media(min-width:800px){dialog{height:auto;max-height:90dvh;border-radius:14px;margin:auto}}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{position:sticky;top:0;background:var(--dark);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px}
+.dh b{flex:1}
+.dh button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;cursor:pointer;font-size:15px;font-weight:700}
+.dh .star{color:#cfc9ca;margin:0}.dh .star[aria-pressed=true]{color:#ff5a70}
+.db{padding:16px 18px 40px}
+.db h3{font-size:23px;line-height:1.2;margin:6px 0 10px}
+.db .au{font-weight:500}
+.db ol{color:var(--mute);font-size:14px;padding-left:0;list-style:none;margin:8px 0 16px}
+.db .slot{background:var(--pink);border-left:4px solid var(--red);padding:8px 12px;border-radius:6px;font-weight:500;margin:0 0 10px}
+.db p{margin:0 0 12px}
+.empty{color:var(--mute);padding:20px 0}
+footer{color:var(--mute);font-size:14px;margin:30px 0 10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<img src="logo.jpg" alt="3D-BioInfo-PT Annual Meeting 2026 logo">
+<div><h1>3D-BioInfo-PT Annual Meeting 2026</h1>
+<p>Structural bioinformatics, molecular modelling and simulation in Portugal. Organised by IPLuso.</p>
+<div class="meta"><span>22 December 2026</span><span>Biblioteca Victor de Sá, Lisbon</span><span>3 keynotes · 12 talks · 23 posters</span></div></div>
+</div></header>
+
+<main>
+<section id="v-programme">
+<div id="now"></div>
+<a class="vb" href="#vote"><span><b>Vote for the best oral presentation</b><span>One vote per registered participant</span></span><i>Vote</i></a>
+<h2>Programme</h2>
+<p class="sub">Tuesday 22 December. Tap a talk to read its abstract, or the star to add it to your list.</p>
+<div id="prog"></div>
+</section>
+
+<section id="v-vote" hidden>
+<h2>Best oral presentation</h2>
+<p class="sub">Choose the talk you liked most. Use the email you registered with. Each participant can vote once, and the vote cannot be changed.</p>
+<div id="vbox" class="vote"></div>
+</section>
+
+<section id="v-abstracts" hidden>
+<h2>Book of abstracts</h2>
+<p class="sub">12 selected talks (O1–O12) and 23 posters (P1–P23), as in the printed book of abstracts.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search title, author, keyword" aria-label="Search abstracts">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="oral" aria-pressed="false">Talks</button>
+<button class="chip" data-f="post" aria-pressed="false">Posters</button>
+<button class="chip" data-f="star" aria-pressed="false">Starred</button>
+</div>
+<p class="count" id="count"></p>
+<div id="list"></div>
+</section>
+
+<section id="v-speakers" hidden>
+<h2>Keynote speakers</h2>
+<div id="spk"></div>
+</section>
+
+<section id="v-workshop" hidden>
+<div class="wsh"><p class="kick">Advanced course · the day before the meeting</p>
+<h2>Enhanced Sampling Methods: Metadynamics and Umbrella Sampling</h2>
+<p>A full day of theory and practice on the methods that let molecular dynamics simulations cross free-energy barriers and explore rare events, such as conformational changes and drug binding.</p>
+<div class="meta"><span>Monday 21 December 2026</span><span>IPLuso, Alvaláxia, 1st floor</span><span>Theory and hands-on</span></div></div>
+<div id="wnow"></div>
+<h2>Programme</h2>
+<div id="wprog"></div>
+<h2>Tutors</h2>
+<div id="wspk"></div>
+<div class="card"><h3>Location: IPLuso</h3>
+<p>Instituto Politécnico da Lusofonia, Centro Comercial Alvaláxia, 1st floor, Lisbon</p>
+<p>Next to the Estádio José Alvalade. <b>Metro:</b> Campo Grande (yellow and green lines), a short walk from the meeting venue.</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=IPLuso+Centro+Comercial+Alvalaxia+Lisboa" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="https://cbel.ipluso.pt/events/2026-enhanced-sampling" target="_blank" rel="noopener">Course page</a></div>
+<div class="card"><h3>Practical information</h3>
+<p><b>What to bring:</b> a laptop, ideally with GROMACS and PLUMED installed.</p>
+<p><b>Registration:</b> free, 20 places. Registration is closed because the course is fully booked.</p></div>
+</section>
+
+<section id="v-info" hidden>
+<h2>Event info and location</h2>
+<div class="card"><h3>About the meeting</h3>
+<p>The annual meeting of the Portuguese 3D-BioInfo community brings together researchers and students working with biomolecular structures, from simulations and modelling to drug design and AI. One day with three keynote lectures, twelve oral talks selected from the submitted abstracts, and 23 posters.</p>
+<p><b>When:</b> Tuesday 22 December 2026, 09:00 to 17:30 (registration from 09:00)</p>
+<p><b>Where:</b> Biblioteca Victor de Sá, Lisbon</p>
+<p><b>Participation:</b> free, with registration</p></div>
+<div class="card"><h3>Location: Biblioteca Victor de Sá</h3>
+<p>Campo Grande, 380-B, 1749-024 Lisboa (Universidade Lusófona campus)</p>
+<p><b>Metro:</b> Campo Grande (yellow and green lines)</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Biblioteca+Victor+de+S%C3%A1+Universidade+Lus%C3%B3fona+Campo+Grande+380+Lisboa" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="https://biblioteca.ulusofona.pt/" target="_blank" rel="noopener">Library website</a></div>
+<div class="card"><h3>Posters</h3>
+<p>Posters are up all day. Visit them during the coffee breaks and at lunch, which are also the poster sessions. The best oral and poster awards are announced at 17:00.</p></div>
+<div class="card"><h3>Organisation</h3>
+<p>Organised by IPLuso, through its Computational Biomolecular Engineering Laboratory (<a href="https://cbel.ipluso.pt/" target="_blank" rel="noopener">CBEL</a>), on behalf of the 3D-BioInfo-PT community.</p>
+<p><b>Local organising committee:</b> Bruno Victor, Pedro Suzano, Marta Batista, Inês Pires, Henrique Pereira</p>
+<p><b>Scientific committee:</b> Daniel Santos (Universidade Lusófona), Paulo Costa (Faculty of Sciences, University of Lisbon)</p>
+<p><b>Contact:</b> <a href="mailto:3d.bioinfo.pt@gmail.com">3d.bioinfo.pt@gmail.com</a></p></div>
+<div class="card"><h3>Partners</h3>
+<p>BioData.pt 3D-BioInfo community · BioData.pt · ELIXIR Portugal · IPLuso · CBEL · Ensino Lusófona · Universidade Lusófona</p></div>
+<footer>3D-BioInfo-PT Annual Meeting 2026 · Lisbon</footer>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a href="#programme" data-v="programme"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programme</a>
+<a href="#abstracts" data-v="abstracts"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h6"/></svg>Abstracts</a>
+<a href="#speakers" data-v="speakers"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Speakers</a>
+<a href="#workshop" data-v="workshop"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Workshop</a>
+<a href="#info" data-v="info"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Info</a>
+</nav>
+
+<dialog id="dlg" aria-label="Abstract">
+<div class="dh"><b id="dId"></b><button class="star" id="dStar" aria-pressed="false" aria-label="Star this abstract">★</button><button id="dClose">Close</button></div>
+<div class="db" id="dBody"></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SESS={S1:'Enzyme Mechanism and Catalysis',S2:'Membranes and Coarse-Grained',S3:'Molecular Recognition and Protein Interactions',S4:'AI and Structure-based Drug Discovery'};
+const SPK=[{"n": "João Rodrigues", "o": "Schrödinger", "img": "joao_rodrigues.jpg", "t": "Enabling low-resolution cryo-EM structures for drug discovery", "b": "Dr. João Rodrigues is a Senior Principal Scientist and Team Lead at Schrödinger. After obtaining his undergraduate degree in Biochemistry from the University of Coimbra in Portugal, he trained with Alexandre Bonvin at Utrecht University and Michael Levitt at Stanford University, specializing in structural biology and computational methods for predicting the structure and dynamics of proteins and protein complexes. Since joining Schrödinger in 2021, Dr. Rodrigues has been involved in several projects to improve the scientific and computational accuracy of small-molecule docking methods and, since 2024, has been leading the development of physics-based structure refinement methods for cryo-EM and X-ray crystallography.", "id": "K1"}, {"n": "Diana Lousa", "o": "ITQB NOVA", "img": "diana_lousa.jpg", "t": "Sculpting antivirals: protein design for pandemic preparedness", "b": "Diana Lousa is a Principal Investigator in the Protein Modelling Lab at ITQB NOVA (Universidade NOVA de Lisboa). She holds a PhD in Biochemistry with a specialization in Computational Biology (2013). Her research combines computational biophysics, protein design and AI to understand how viruses enter host cells and to develop new antiviral biopharmaceuticals against threats such as influenza, Zika and SARS-CoV-2. She co-coordinates the EU-funded EvaMobs consortium, which is building a platform to design antivirals for pandemic preparedness, and previously co-led the “la Caixa”-funded BioPlaTTAR project. She is assistant coordinator of the NOVA Master’s in Computational Biology and Bioinformatics. She has supervised many students and has organized international meetings, including the 2022 FEBS Young Scientists Forum and European RosettaCon 2026.", "id": "K2"}, {"n": "Sérgio Sousa", "o": "University of Coimbra", "img": "sergio_sousa.jpg", "t": "Bioengineering Meets AI and Biomolecular Simulation: A Tale/Tail of Two Cities", "b": "Trained in computational chemistry at the University of Porto (PhD, 2008), Sérgio F. Sousa leads the Bioengineering & AI Lab (BIA Lab) at the Department of Chemical Engineering (CERES) of the University of Coimbra, while maintaining close ties with BioSIM/LAQV-REQUIMTE in Porto. Working at the crossroads of multiscale molecular modeling (MD, QM/MM, free-energy methods) and machine learning, his team tackles problems ranging from enzyme catalysis and molecular discovery to microbial bioelectronics and sustainable bioengineering. Author of nearly 180 peer-reviewed papers and consistently listed among the world’s top 2% most cited researchers (Stanford/Elsevier), his trajectory has been backed by competitive national and international funding, from FCT Investigador and CEEC grants to \"la Caixa\" Foundation and Gilead Génese awards, alongside training a growing generation of young computational researchers. He still has hope in humanity and in organic scientific discussions, despite all the AI and supercomputers.", "id": "K3"}];
+// programme: [start,end,kind,label,extra]
+const PROG=[
+ ['09:00','09:30','','Registration and welcome'],
+ ['h','Morning session'],
+ ['09:30','10:15','key',0],
+ ['10:15','11:00','oral','S1'],
+ ['11:00','11:20','brk','Coffee break and poster session'],
+ ['11:20','12:05','key',1],
+ ['12:05','13:00','oral','S2'],
+ ['13:00','14:00','brk','Lunch and poster session'],
+ ['h','Afternoon session'],
+ ['14:00','14:45','key',2],
+ ['14:45','15:30','oral','S3'],
+ ['15:30','15:50','brk','Coffee break and poster session'],
+ ['15:50','17:00','oral','S4'],
+ ['17:00','17:30','','3D-BioInfo-PT community discussion and best oral and poster award'],
+ ['17:30','','','Closing']];
+const WPROG=[
+ ['09:00','09:30','','Welcome and participant check-in'],
+ ['h','Morning · Metadynamics'],
+ ['09:30','11:00','key','Introduction to enhanced sampling: collective variables, free-energy surfaces and rare events','Tomás Silva'],
+ ['11:00','11:20','brk','Coffee break'],
+ ['11:20','13:00','key','Hands-on: Metadynamics','Tomás Silva'],
+ ['13:00','14:00','brk','Lunch'],
+ ['h','Afternoon · Umbrella Sampling'],
+ ['14:00','15:30','key','Umbrella Sampling: theory, window setup and WHAM','Gabriel Martins and Cristiano Rocha'],
+ ['15:30','15:50','brk','Coffee break'],
+ ['15:50','17:30','key','Hands-on: Umbrella Sampling and PMF analysis','Gabriel Martins and Cristiano Rocha'],
+ ['17:30','','','Final discussion and closing']];
+const TUT=[
+ {n:'Dr. Tomás Silva',o:'Senior Computational Medicinal Chemist, Colab AccelBio',img:'tomas-silva.jpg',t:'Morning: Introduction to Metadynamics with a simple toy model',b:'Computational medicinal chemist with 7 years of experience in biophysical modelling, drug design and computational tool development, and a PhD in Theoretical Biochemistry from the University of Lisbon. After a postdoc at SISSA (Trieste) on RNA–ligand interactions, his work focuses on small-molecule and peptide drug design using molecular dynamics, constant-pH MD and enhanced sampling, combined with AI/ML virtual screening.'},
+ {n:'Gabriel Martins',o:'PhD Researcher in Physical Chemistry, Faculty of Sciences, University of Lisbon',img:'gabriel-martins.jpg',t:'Afternoon: Introduction to Umbrella Sampling, theory and hands-on applications',b:'Computational physical chemist with a background in molecular dynamics simulations and computational biophysics. His research focuses on the molecular mechanisms underlying protein aggregation, particularly in intrinsically disordered proteins (IDPs) associated with neurodegenerative diseases.'},
+ {n:'Cristiano Rocha',o:'MSc Graduate in Biochemistry and Biomedicine, Faculty of Sciences, University of Lisbon',img:'cristiano-rocha.jpg',t:'Afternoon: Introduction to Umbrella Sampling, theory and hands-on applications',b:'Computational biophysicist using molecular dynamics and deep learning to study protein misfolding and aggregation in intrinsically disordered proteins linked to neurodegeneration, and to design peptide-based modulators.'}];
+const add=(t,m)=>{let[h,mm]=t.split(':').map(Number);mm+=m;return String(h+Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')};
+
+let A=[],byId={},filter='all',stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem('am26-stars-v2')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('am26-stars-v2',JSON.stringify([...stars]))}catch(e){}};
+const starBtn=id=>`<span class="star" role="button" tabindex="0" data-star="${id}" aria-pressed="${stars.has(id)}" aria-label="Star ${id}">★</span>`;
+
+function talks(s){
+ return '<div class="talks">'+A.filter(a=>a.session===s).map(a=>
+  `<div class="talk" role="button" tabindex="0" data-open="${a.id}"><span class="t">${a.id}</span><span><span class="n">${esc(a.presenter)}</span><span class="ti">${esc(a.title)}</span></span>${starBtn(a.id)}</div>`).join('')+'</div>';
+}
+function rowsHtml(P){
+ return P.map(p=>{
+  if(p[0]==='h')return `<div class="block">${p[1]}</div>`;
+  const [s,e,k,x,y]=p, tm=`<time>${s}${e?`<small>to ${e}</small>`:''}</time>`;
+  let body;
+  if(k==='key'&&typeof x==='number'){const sp=SPK[x];body=`<span class="tag k">Keynote ${sp.id}</span><a class="kl" href="#speakers"><b>${sp.n}</b></a> (${sp.o})<br><i>${esc(sp.t)}</i>`}
+  else if(k==='key')body=`<b>${x}</b><br><span class="who">${y}</span>`;
+  else if(k==='oral')body=`<span class="tag">Talks</span><b>Session ${x.slice(1)}:</b> ${SESS[x]}${talks(x)}`;
+  else body=x;
+  return `<div class="it ${k}" data-s="${s}" data-e="${e}">${tm}<div>${body}</div></div>`;
+ }).join('');
+}
+function renderProg(){$('#prog').innerHTML=rowsHtml(PROG);$('#wprog').innerHTML=rowsHtml(WPROG);markNow()}
+function renderWs(){$('#wspk').innerHTML=TUT.map(spkHtml).join('')}
+function markNow(){
+ const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const g=t=>f.find(x=>x.type===t).value, day=`${g('year')}-${g('month')}-${g('day')}`, hm=`${g('hour')}:${g('minute')}`;
+ document.querySelectorAll('.it.live').forEach(el=>el.classList.remove('live'));
+ [['2026-12-22','#prog','#now'],['2026-12-21','#wprog','#wnow']].forEach(([d,box,ban])=>{
+  if(day!==d){$(ban).innerHTML='';return}
+  const items=[...document.querySelectorAll(box+' .it[data-s]')];
+  const cur=items.find(el=>el.dataset.s<=hm&&(el.dataset.e?hm<el.dataset.e:hm<'18:00'));
+  const nxt=items.find(el=>el.dataset.s>hm);
+  if(cur)cur.classList.add('live');
+  const txt=el=>el.querySelector('div').textContent.slice(0,140);
+  $(ban).innerHTML=cur||nxt?`<div class="now">${cur?`<b>Now</b>${esc(txt(cur))}`:`<b>Next at ${nxt.dataset.s}</b>${esc(txt(nxt))}`}</div>`:'';
+ });
+}
+function renderList(){
+ const q=$('#q').value.trim().toLowerCase();
+ const rows=A.filter(a=>(filter==='all'||(filter==='oral'&&a.session)||(filter==='post'&&!a.session)||(filter==='star'&&stars.has(a.id)))&&(!q||a._s.includes(q)));
+ $('#count').textContent=`${rows.length} of ${A.length} abstracts`;
+ $('#list').innerHTML=rows.length?rows.map(a=>`<div class="ab" role="button" tabindex="0" data-open="${a.id}"><span class="id">${a.id}</span><span><span class="ti">${esc(a.title)}</span><span class="pr">${a.session?`<span class="tag">Talk · Session ${a.session.slice(1)}</span>`:''}${esc(a.presenter)}</span></span>${starBtn(a.id)}</div>`).join(''):`<p class="empty">${filter==='star'?'No starred abstracts yet. Tap the star on any abstract to keep it here.':'No abstracts match your search.'}</p>`;
+}
+const spkHtml=s=>`<div class="spk"><img src="${s.img}" alt="${esc(s.n)}"><div><h3>${s.id?`<span class="tag k">${s.id}</span>`:''}${esc(s.n)}</h3><p class="org">${esc(s.o)}</p><p class="tt">${s.id?'“'+esc(s.t)+'”':esc(s.t)}</p><p>${esc(s.b)}</p></div></div>`;
+function renderSpk(){$('#spk').innerHTML=SPK.map(spkHtml).join('')}
+const dlg=$('#dlg');let openId=null;
+function openAb(id){
+ const a=byId[id];if(!a)return;openId=id;
+ $('#dId').textContent=a.id+(a.session?' · Oral talk':' · Poster');
+ $('#dStar').setAttribute('aria-pressed',stars.has(id));
+ $('#dBody').innerHTML=`${a.session?`<div class="slot">Oral session ${a.session.slice(1)}, ${SESS[a.session]}</div>`:''}<h3>${esc(a.title)}</h3><p class="au">${esc(a.authors)}</p><ol>${a.affil.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.text.map(p=>`<p>${esc(p)}</p>`).join('')}`;
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;$('#dClose').focus();
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+}
+function closeAb(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{openId=null;if(byId[location.hash.slice(1)])history.back()});
+$('#dClose').onclick=closeAb;
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeAb()});
+$('#dStar').onclick=()=>toggle(openId);
+function toggle(id){
+ stars.has(id)?stars.delete(id):stars.add(id);save();
+ document.querySelectorAll(`[data-star="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',stars.has(id)));
+ if(openId===id)$('#dStar').setAttribute('aria-pressed',stars.has(id));
+ if(filter==='star')renderList();
+}
+function act(e){
+ const s=e.target.closest('[data-star]');if(s){e.stopPropagation();toggle(s.dataset.star);return}
+ const o=e.target.closest('[data-open]');if(o)openAb(o.dataset.open);
+}
+document.addEventListener('click',act);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open],[data-star]')){e.preventDefault();act(e)}});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderList()});
+$('#q').addEventListener('input',renderList);
+
+const VIEWS=['programme','abstracts','speakers','workshop','info','vote'];
+const VOTE_URL='PASTE_WEB_APP_URL_HERE';
+const HOSTED_APP='https://badbubu.github.io/app2026/';
+const ONLINE=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
+let voted=null;try{voted=JSON.parse(localStorage.getItem('am26-voted')||'null')}catch(e){}
+const VMSG={closed:'Voting is closed.',bad_email:'Please enter a valid email address.',bad_talk:'Please choose a talk.',not_registered:'This email is not in the registration list. Use the email you registered with, or ask the organisers at the registration desk.',already_voted:'This email has already voted. Each participant can vote only once.',bad_request:'Something went wrong. Please try again.'};
+function renderVote(){
+ const box=$('#vbox');
+ if(voted){const a=byId[voted.talk];box.innerHTML=`<div class="msg ok">Thank you! Your vote for <b>${esc(voted.talk)}${a?' · '+esc(a.presenter):''}</b> was recorded.</div>`;return}
+ if(!ONLINE){box.innerHTML=`<div class="msg err">Voting is done in the meeting app at <a href="${HOSTED_APP}#vote" target="_blank" rel="noopener">badbubu.github.io/app2026</a>.</div>`;return}
+ if(VOTE_URL.startsWith('PASTE')){box.innerHTML='<div class="msg err">Voting is not open yet.</div>';return}
+ const T=A.filter(a=>a.session);
+ box.innerHTML=`<form id="vform" novalidate><label for="vemail"><b>Your registration email</b></label><input id="vemail" type="email" autocomplete="email" inputmode="email" required placeholder="name@example.com">
+ ${['S1','S2','S3','S4'].map(s=>`<div class="sess">Session ${s.slice(1)}: ${SESS[s]}</div>`+T.filter(a=>a.session===s).map(a=>`<label class="opt"><input type="radio" name="talk" value="${a.id}" id="v-${a.id}"><span class="oid">${a.id}</span><span><b>${esc(a.presenter)}</b><span class="ti">${esc(a.title)}</span></span></label>`).join('')).join('')}
+ <div id="vmsg" aria-live="polite"></div><button type="submit" id="vsend">Submit my vote</button></form>`;
+ $('#vform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('#vemail').value.trim(), t=document.querySelector('input[name=talk]:checked');
+  const show=(m)=>$('#vmsg').innerHTML=`<div class="msg err">${m}</div>`;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return show(VMSG.bad_email);
+  if(!t)return show(VMSG.bad_talk);
+  const b=$('#vsend');b.disabled=true;b.textContent='Sending…';
+  try{
+   const r=await fetch(VOTE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email,talk:t.value})});
+   const d=await r.json();
+   if(d.ok){voted={talk:d.talk||t.value};try{localStorage.setItem('am26-voted',JSON.stringify(voted))}catch(e){}renderVote();return}
+   show(VMSG[d.code]||VMSG.bad_request);
+  }catch(err){show('Could not reach the voting server. Check your connection and try again.')}
+  b.disabled=false;b.textContent='Submit my vote';
+ });
+}
+let view='programme';
+function route(){
+ const h=location.hash.slice(1);
+ if(byId[h]){if(openId!==h)openAb(h);return}
+ closeAb();
+ const v=VIEWS.includes(h)?h:'programme';
+ if(v!==view){view=v;scrollTo(0,0)}
+ VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+ $('header').hidden=v!=='programme';
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',route);
+addEventListener('popstate',route);
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(a=>({ID:a.id,Type:a.session?'Oral talk, session '+a.session.slice(1):'Poster',Title:a.title,Presenter:a.presenter,Authors:a.authors,Affiliations:a.affil.join('; '),Abstract:a.text.join('\n')}))));
+
+renderSpk();renderWs();
+fetch('abstracts.json').then(r=>r.json()).then(d=>{
+ A=d;A.forEach(a=>{byId[a.id]=a;a._s=(a.id+' '+a.title+' '+a.authors+' '+a.affil.join(' ')+' '+a.text.join(' ')).toLowerCase()});
+ renderProg();renderList();renderVote();route();setInterval(markNow,60000);
+}).catch(()=>{$('#prog').innerHTML='<p class="empty">Could not load the programme. Please reload the page.</p>'});
+route();
+}
+</script>
+</body>
+</html>
