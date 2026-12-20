@@ -50,6 +50,7 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 6px;font-weight:800}
 .talks{margin:8px 0 0;display:grid;gap:6px}
 .talk{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;align-items:start;text-align:left;background:var(--soft);border:0;border-radius:8px;padding:9px 10px;cursor:pointer;width:100%}
 .talk:hover{outline:1px solid var(--line)}
+.talk .t small{display:block;font-weight:500;color:var(--mute)}
 .talk .t{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;padding-top:2px}
 .talk .n{font-weight:700;font-size:15px}
 .talk .ti{font-size:14px;color:var(--mute);line-height:1.35;display:block}
@@ -124,7 +125,7 @@ footer{color:var(--mute);font-size:14px;margin:30px 0 10px}
 <img src="logo.jpg" alt="3D-BioInfo-PT Annual Meeting 2026 logo">
 <div><h1>3D-BioInfo-PT Annual Meeting 2026</h1>
 <p>Structural bioinformatics, molecular modelling and simulation in Portugal. Organised by IPLuso.</p>
-<div class="meta"><span>22 December 2026</span><span>Biblioteca Victor de Sá, Lisbon</span><span>3 keynotes · 12 talks · 23 posters</span></div></div>
+<div class="meta"><span>22 December 2026</span><span>Biblioteca Victor de Sá, Lisbon</span><span>3 keynotes · 11 talks · 23 posters</span></div></div>
 </div></header>
 
 <main>
@@ -144,7 +145,7 @@ footer{color:var(--mute);font-size:14px;margin:30px 0 10px}
 
 <section id="v-abstracts" hidden>
 <h2>Book of abstracts</h2>
-<p class="sub">12 selected talks (O1–O12) and 23 posters (P1–P23), as in the printed book of abstracts.</p>
+<p class="sub">11 selected talks (O1–O11) and 23 posters (P1–P23). Updated programme: Francisco Duarte’s talk was cancelled and the talks after it were renumbered.</p>
 <div class="tools">
 <input id="q" type="search" placeholder="Search title, author, keyword" aria-label="Search abstracts">
 <button class="chip" data-f="all" aria-pressed="true">All</button>
@@ -183,7 +184,7 @@ footer{color:var(--mute);font-size:14px;margin:30px 0 10px}
 <section id="v-info" hidden>
 <h2>Event info and location</h2>
 <div class="card"><h3>About the meeting</h3>
-<p>The annual meeting of the Portuguese 3D-BioInfo community brings together researchers and students working with biomolecular structures, from simulations and modelling to drug design and AI. One day with three keynote lectures, twelve oral talks selected from the submitted abstracts, and 23 posters.</p>
+<p>The annual meeting of the Portuguese 3D-BioInfo community brings together researchers and students working with biomolecular structures, from simulations and modelling to drug design and AI. One day with three keynote lectures, eleven oral talks selected from the submitted abstracts, and 23 posters.</p>
 <p><b>When:</b> Tuesday 22 December 2026, 09:00 to 17:30 (registration from 09:00)</p>
 <p><b>Where:</b> Biblioteca Victor de Sá, Lisbon</p>
 <p><b>Participation:</b> free, with registration</p></div>
@@ -237,8 +238,8 @@ const PROG=[
  ['13:00','14:00','brk','Lunch and poster session'],
  ['h','Afternoon session'],
  ['14:00','14:45','key',2],
- ['14:45','15:30','oral','S3'],
- ['15:30','15:50','brk','Coffee break and poster session'],
+ ['14:45','15:15','oral','S3'],
+ ['15:15','15:50','brk','Coffee break and poster session'],
  ['15:50','17:00','oral','S4'],
  ['17:00','17:30','','3D-BioInfo-PT community discussion and best oral and poster award'],
  ['17:30','','','Closing']];
@@ -261,13 +262,13 @@ const TUT=[
 const add=(t,m)=>{let[h,mm]=t.split(':').map(Number);mm+=m;return String(h+Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')};
 
 let A=[],byId={},filter='all',stars=new Set();
-try{stars=new Set(JSON.parse(localStorage.getItem('am26-stars-v2')||'[]'))}catch(e){}
-const save=()=>{try{localStorage.setItem('am26-stars-v2',JSON.stringify([...stars]))}catch(e){}};
+try{stars=new Set(JSON.parse(localStorage.getItem('am26-stars-v3')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('am26-stars-v3',JSON.stringify([...stars]))}catch(e){}};
 const starBtn=id=>`<span class="star" role="button" tabindex="0" data-star="${id}" aria-pressed="${stars.has(id)}" aria-label="Star ${id}">★</span>`;
 
 function talks(s){
  return '<div class="talks">'+A.filter(a=>a.session===s).map(a=>
-  `<div class="talk" role="button" tabindex="0" data-open="${a.id}"><span class="t">${a.id}</span><span><span class="n">${esc(a.presenter)}</span><span class="ti">${esc(a.title)}</span></span>${starBtn(a.id)}</div>`).join('')+'</div>';
+  `<div class="talk" role="button" tabindex="0" data-open="${a.id}"><span class="t">${a.time}<small>${a.id}</small></span><span><span class="n">${esc(a.presenter)}</span><span class="ti">${esc(a.title)}</span></span>${starBtn(a.id)}</div>`).join('')+'</div>';
 }
 function rowsHtml(P){
  return P.map(p=>{
@@ -301,7 +302,7 @@ function renderList(){
  const q=$('#q').value.trim().toLowerCase();
  const rows=A.filter(a=>(filter==='all'||(filter==='oral'&&a.session)||(filter==='post'&&!a.session)||(filter==='star'&&stars.has(a.id)))&&(!q||a._s.includes(q)));
  $('#count').textContent=`${rows.length} of ${A.length} abstracts`;
- $('#list').innerHTML=rows.length?rows.map(a=>`<div class="ab" role="button" tabindex="0" data-open="${a.id}"><span class="id">${a.id}</span><span><span class="ti">${esc(a.title)}</span><span class="pr">${a.session?`<span class="tag">Talk · Session ${a.session.slice(1)}</span>`:''}${esc(a.presenter)}</span></span>${starBtn(a.id)}</div>`).join(''):`<p class="empty">${filter==='star'?'No starred abstracts yet. Tap the star on any abstract to keep it here.':'No abstracts match your search.'}</p>`;
+ $('#list').innerHTML=rows.length?rows.map(a=>`<div class="ab" role="button" tabindex="0" data-open="${a.id}"><span class="id">${a.id}</span><span><span class="ti">${esc(a.title)}</span><span class="pr">${a.session?`<span class="tag">Talk · ${a.time}</span>`:''}${esc(a.presenter)}</span></span>${starBtn(a.id)}</div>`).join(''):`<p class="empty">${filter==='star'?'No starred abstracts yet. Tap the star on any abstract to keep it here.':'No abstracts match your search.'}</p>`;
 }
 const spkHtml=s=>`<div class="spk"><img src="${s.img}" alt="${esc(s.n)}"><div><h3>${s.id?`<span class="tag k">${s.id}</span>`:''}${esc(s.n)}</h3><p class="org">${esc(s.o)}</p><p class="tt">${s.id?'“'+esc(s.t)+'”':esc(s.t)}</p><p>${esc(s.b)}</p></div></div>`;
 function renderSpk(){$('#spk').innerHTML=SPK.map(spkHtml).join('')}
@@ -310,7 +311,7 @@ function openAb(id){
  const a=byId[id];if(!a)return;openId=id;
  $('#dId').textContent=a.id+(a.session?' · Oral talk':' · Poster');
  $('#dStar').setAttribute('aria-pressed',stars.has(id));
- $('#dBody').innerHTML=`${a.session?`<div class="slot">Oral session ${a.session.slice(1)}, ${SESS[a.session]}</div>`:''}<h3>${esc(a.title)}</h3><p class="au">${esc(a.authors)}</p><ol>${a.affil.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.text.map(p=>`<p>${esc(p)}</p>`).join('')}`;
+ $('#dBody').innerHTML=`${a.session?`<div class="slot">Oral session ${a.session.slice(1)}, ${SESS[a.session]} · ${a.time}</div>`:''}<h3>${esc(a.title)}</h3><p class="au">${esc(a.authors)}</p><ol>${a.affil.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${a.text.map(p=>`<p>${esc(p)}</p>`).join('')}`;
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;$('#dClose').focus();
  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
@@ -349,9 +350,9 @@ const VIEWS=['programme','abstracts','speakers','workshop','info','vote'];
 const VOTE_URL='https://script.google.com/macros/s/AKfycbweflVwLUjwMePCjUkagL_Xg5nHyZY1k5qIauAH4iqRDpQcF-iKRmyTfFGhlLJ7a3RZ7A/exec';
 const HOSTED_APP='https://badbubu.github.io/app2026/';
 const ONLINE=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
-let voted={};try{voted.oral=JSON.parse(localStorage.getItem('am26-voted')||'null');voted.poster=JSON.parse(localStorage.getItem('am26-voted-poster')||'null')}catch(e){}
+let voted={};try{voted.oral=JSON.parse(localStorage.getItem('am26-voted-v2')||'null');voted.poster=JSON.parse(localStorage.getItem('am26-voted-poster')||'null')}catch(e){}
 let vcat='oral';
-const VKEY={oral:'am26-voted',poster:'am26-voted-poster'};
+const VKEY={oral:'am26-voted-v2',poster:'am26-voted-poster'};
 const VLBL={oral:'Best oral presentation',poster:'Best poster'};
 const VMSG={closed:'Voting is closed.',bad_email:'Please enter a valid email address.',bad_talk:'Please choose one option.',not_registered:'This email is not in the registration list. Use the email you registered with, or ask the organisers at the registration desk.',already_voted:'This email has already voted in this category. Each participant can vote only once for the best talk and once for the best poster.',bad_request:'Something went wrong. Please try again.'};
 function renderVote(){
@@ -400,7 +401,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 addEventListener('popstate',route);
-addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(a=>({ID:a.id,Type:a.session?'Oral talk, session '+a.session.slice(1):'Poster',Title:a.title,Presenter:a.presenter,Authors:a.authors,Affiliations:a.affil.join('; '),Abstract:a.text.join('\n')}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',A.map(a=>({ID:a.id,Type:a.session?'Oral talk, session '+a.session.slice(1)+', '+a.time:'Poster',Title:a.title,Presenter:a.presenter,Authors:a.authors,Affiliations:a.affil.join('; '),Abstract:a.text.join('\n')}))));
 
 renderSpk();renderWs();
 fetch('abstracts.json').then(r=>r.json()).then(d=>{
