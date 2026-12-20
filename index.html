@@ -239,8 +239,9 @@ const PROG=[
  ['h','Afternoon session'],
  ['14:00','14:45','key',2],
  ['14:45','15:15','oral','S3'],
- ['15:15','16:15','brk','Coffee break and poster session'],
- ['16:15','17:00','oral','S4'],
+ ['15:15','15:50','brk','Coffee break and poster session'],
+ ['15:50','16:35','oral','S4'],
+ ['16:35','17:00','post','Poster session'],
  ['17:00','17:30','','3D-BioInfo-PT community discussion and best oral and poster award'],
  ['17:30','','','Closing']];
 const WPROG=[
@@ -278,6 +279,7 @@ function rowsHtml(P){
   if(k==='key'&&typeof x==='number'){const sp=SPK[x];body=`<span class="tag k">Keynote ${sp.id}</span><a class="kl" href="#speakers"><b>${sp.n}</b></a> (${sp.o})<br><i>${esc(sp.t)}</i>`}
   else if(k==='key')body=`<b>${x}</b><br><span class="who">${y}</span>`;
   else if(k==='oral')body=`<span class="tag">Talks</span><b>Session ${x.slice(1)}:</b> ${SESS[x]}${talks(x)}`;
+  else if(k==='post')body=`<span class="tag p">Posters</span>${x}`;
   else body=x;
   return `<div class="it ${k}" data-s="${s}" data-e="${e}">${tm}<div>${body}</div></div>`;
  }).join('');
