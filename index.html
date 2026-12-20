@@ -79,6 +79,10 @@ h2{font-size:28px;line-height:1.1;margin:26px 0 6px;font-weight:800}
 .card p{margin:4px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:0 18px;border-radius:8px;margin:8px 8px 0 0}
 .btn.o{background:none;color:var(--ink);border:2px solid var(--ink)}
+.wc{display:block;background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0 0;text-decoration:none;color:var(--ink);border-left:6px solid var(--red)}
+.wc b{display:block;font-size:18px}.wc span{display:block;color:var(--mute);font-size:15px;margin:2px 0 6px}.wc i{font-style:normal;font-weight:700;color:var(--redt)}
+.letter{max-width:680px;font-size:17px;line-height:1.65}.letter p{margin:0 0 14px}.letter .sig{margin-top:22px;font-weight:700}.letter .sig span{font-weight:400;color:var(--mute)}
+.kick2{margin:26px 0 0;color:var(--redt);font-weight:700;font-size:14px}.kick2+h2{margin-top:2px}
 .vb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);color:#fff;border-radius:12px;padding:14px 16px;margin:16px 0 0;text-decoration:none;border-left:6px solid var(--red)}
 .vb b{display:block;font-size:18px}.vb span{color:#d9d4d5;font-size:14px}.vb i{font-style:normal;background:var(--red);border-radius:8px;padding:10px 14px;font-weight:700;white-space:nowrap}
 .vote label.opt{display:grid;grid-template-columns:28px 44px minmax(0,1fr);gap:8px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer}
@@ -131,10 +135,18 @@ footer{color:var(--mute);font-size:14px;margin:30px 0 10px}
 <main>
 <section id="v-programme">
 <div id="now"></div>
+<a class="wc" href="#welcome"><b>Welcome</b><span>Dear colleagues and friends, it is a real pleasure to welcome you to another edition of the 3D-BioInfo-PT Annual Meeting…</span><i>Read the welcome message</i></a>
 <a class="vb" href="#vote"><span><b>Vote for the best talk and poster</b><span>One vote each per registered participant</span></span><i>Vote</i></a>
 <h2>Programme</h2>
 <p class="sub">Tuesday 22 December. Talks are 15 minutes each. Tap a talk to read its abstract, or the star to add it to your list.</p>
 <div id="prog"></div>
+</section>
+
+<section id="v-welcome" hidden>
+<p class="kick2">3D-BioInfo-PT Annual Meeting 2026</p>
+<h2>Welcome</h2>
+<div class="letter"><p><b>Dear colleagues and friends,</b></p><p>It is a real pleasure to welcome you to another edition of the 3D-BioInfo-PT Annual Meeting, and particularly special for me to host this year’s meeting at IPLuso.</p><p>Our community began in 2013 as EJIBCE, an initiative by young researchers who simply wanted a place to share their work, exchange ideas, and discuss science openly. That spirit remains at the heart of what we do. When 3D-BioInfo-PT was formally established within BioData.pt in 2022, we gained visibility and structure, but the most important thing was already there: the people and their passion for science.</p><p>Since then, we have met in Porto, Lisboa, Coimbra, and Oeiras, bringing together more than sixty participants at each edition. We have also developed the 3D BioTalks seminar series and hands-on workshops, always keeping participation free. I strongly believe that opportunities to learn, share knowledge, and connect with others should be accessible to everyone, especially students and early-career researchers.</p><p>Looking ahead, computational structural biology is evolving at an extraordinary pace, bringing exciting opportunities and challenges. As a community, we have an important role in helping each other navigate these changes. But above all, I hope we never lose what makes our meetings special. The informal atmosphere, the open discussions between junior and senior researchers, and the opportunity for young scientists to present their work, sometimes for the very first time. I also hope we continue strengthening our connections with colleagues beyond Portugal.</p><p>I would like to express my sincere gratitude to the Organising Committee for their dedication and hard work, and to the Scientific Committee for helping shape this year’s programme. A special and personal thank you goes to the President and Administration of IPLuso for their trust and enthusiastic support in making this meeting possible.</p><p>Finally, thank you all for being here. You are what makes this community special. So, ask questions, challenge ideas, meet new people, and make the most of every conversation, whether during a presentation or over a coffee. Some of the best collaborations begin in the most informal moments.</p><p>Above all, enjoy the meeting, share your science with passion, and have fun!</p><p>Welcome, and thank you for being part of this community.</p><p class="sig">Bruno Victor<br><span>Local Organising Committee</span></p></div>
+<a class="btn" href="#programme">See the programme</a>
 </section>
 
 <section id="v-vote" hidden>
@@ -347,7 +359,7 @@ $('#q').addEventListener('input',renderList);
  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paint);
  paint();
 }
-const VIEWS=['programme','abstracts','speakers','workshop','info','vote'];
+const VIEWS=['programme','abstracts','speakers','workshop','info','vote','welcome'];
 const VOTE_URL='https://script.google.com/macros/s/AKfycbweflVwLUjwMePCjUkagL_Xg5nHyZY1k5qIauAH4iqRDpQcF-iKRmyTfFGhlLJ7a3RZ7A/exec';
 const HOSTED_APP='https://badbubu.github.io/app2026/';
 const ONLINE=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
